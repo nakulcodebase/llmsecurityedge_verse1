@@ -10,7 +10,7 @@
     "test": "node --experimental-strip-types src/tests/theme-contrast.test.ts"
   },
   "dependencies": {
-    "lucide-react": "^0.475.0",
+    "lucide-react": "^1.88.0",
     "next": "^15.2.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
