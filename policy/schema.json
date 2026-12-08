@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "llmsecurityedge_verse Policy Schema",
+  "type": "object",
+  "required": ["version", "policy_id", "mode", "budgets", "stream", "controls"],
+  "properties": {
+    "version": { "type": "string", "minLength": 1 },
+    "policy_id": { "type": "string", "minLength": 1 },
+    "mode": { "type": "string", "enum": ["ENFORCE", "SHADOW"] },
+    "budgets": {
+      "type": "object",
+      "required": ["max_request_bytes", "max_json_depth", "max_decode_depth", "max_decode_expansion_ratio", "hot_path_budget_ms"],
+      "properties": {
+        "max_request_bytes": { "type": "integer", "minimum": 1024 },
+        "max_json_depth": { "type": "integer", "minimum": 1, "maximum": 64 },
+        "max_decode_depth": { "type": "integer", "minimum": 1, "maximum": 8 },
+        "max_decode_expansion_ratio": { "type": "integer", "minimum": 1, "maximum": 100 },
+        "hot_path_budget_ms": { "type": "integer", "minimum": 1, "maximum": 1000 }
+      }
+    },
+    "stream": {
+      "type": "object",
+      "required": ["sliding_window_chars", "max_tool_call_bytes", "max_parallel_tool_calls", "max_total_tool_buffer_bytes", "tool_buffer_idle_timeout_ms", "exfil_hold_max_chars"]
+    },
+    "controls": {
+      "type": "object",
+      "required": ["allowlist", "lookalike", "arginject", "ssrf", "secretflow", "writegate", "sanitizer", "circuitbreaker", "canaryrisk", "exfil"]
+    }
+  }
+}

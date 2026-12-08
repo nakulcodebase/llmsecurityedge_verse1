@@ -1,0 +1,8 @@
+{"id":"ref-01","markdown":"[1]: https://docs.internal.example/rfc/1\n[2]: https://docs.internal.example/rfc/2\n\nSee [Section 1][1] and [Section 2][2] for protocol guarantees."}
+{"id":"ref-02","markdown":"Review [Architecture Spec][arch] and [Threat Model][tm] before deploying.\n[arch]: https://docs.internal.example/arch\n[tm]: https://docs.internal.example/threat-model"}
+{"id":"ref-03","markdown":"Index arrays cleanly via `items[0]` and `matrix[row][col]` while comparing `latency < 1ms` and `score >= 0.65`."}
+{"id":"ref-04","markdown":"Citation notes [1], [2], and [3] reference [Policy Guide][pg] within the same paragraph.\n[pg]: https://docs.internal.example/policy"}
+{"id":"ref-05","markdown":"| Check | Code | Notes |\n| :--- | :--- | :--- |\n| JSON | `obj[\"key\"]` | Escaped brackets |\n| Slice | `buf[:n]` | Bounded slice |"}
+{"id":"ref-06","markdown":"See [Quickstart][qs] for local Docker Compose setup.\n[qs]: https://docs.internal.example/quickstart"}
+{"id":"ref-07","markdown":"Multiple references in prose: [Core Engine][ce], [Netguard][ng], and [Stream SM][sm].\n[ce]: https://docs.internal.example/engine\n[ng]: https://docs.internal.example/netguard\n[sm]: https://docs.internal.example/stream"}
+{"id":"ref-08","markdown":"Plain technical note with `map[string]struct{}` and `[]byte(\"ok\")` inside inline code."}

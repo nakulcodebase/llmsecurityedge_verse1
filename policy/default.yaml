@@ -1,0 +1,75 @@
+version: "1.0"
+policy_id: "default-strict"
+mode: "ENFORCE"
+budgets:
+  max_request_bytes: 262144
+  max_json_depth: 16
+  max_decode_depth: 3
+  max_decode_expansion_ratio: 10
+  hot_path_budget_ms: 5
+stream:
+  sliding_window_chars: 96
+  max_tool_call_bytes: 65536
+  max_parallel_tool_calls: 8
+  max_total_tool_buffer_bytes: 262144
+  tool_buffer_idle_timeout_ms: 5000
+  exfil_hold_max_chars: 512
+controls:
+  allowlist:
+    criticality: FAIL_CLOSED
+    allowed_tools:
+      - search_docs
+      - get_weather
+      - read_ticket
+      - send_email
+      - create_issue
+    capabilities:
+      search_docs: READ
+      get_weather: READ
+      read_ticket: READ
+      send_email: EXFILTRATE
+      create_issue: WRITE
+    pins_manifest_path: "policy/pins.signed.json"
+  lookalike:
+    criticality: FAIL_CLOSED
+    max_edit_distance: 2
+  arginject:
+    criticality: FAIL_CLOSED
+  ssrf:
+    criticality: FAIL_CLOSED
+    allowed_ports:
+      - 443
+    allowed_domains:
+      - api.weather.example
+      - docs.internal.example
+    max_subdomain_length: 63
+    deny_redirects_on_auth: true
+    max_redirects: 3
+  secretflow:
+    criticality: FAIL_CLOSED
+    entropy_threshold: 4.5
+  writegate:
+    criticality: FAIL_CLOSED
+    hitl_ttl_seconds: 180
+  sanitizer:
+    criticality: FAIL_CLOSED
+    injection_score_threshold: 0.65
+    spotlighting_mode: "delimiter"
+  circuitbreaker:
+    criticality: FAIL_CLOSED
+    max_tool_calls_per_turn: 6
+    max_duplicate_calls: 2
+    max_tool_output_bytes: 32768
+  canaryrisk:
+    criticality: FAIL_CLOSED
+    risk_block_threshold: 5
+  exfil:
+    criticality: FAIL_CLOSED
+    allowed_image_hosts:
+      - localhost
+    allowed_link_prefixes:
+      - "https://docs.internal.example/"
+  telemetry_exporter:
+    criticality: BOUNDED_FAIL_OPEN
+    timeout_ms: 8
+    local_rate_limit_rps: 100

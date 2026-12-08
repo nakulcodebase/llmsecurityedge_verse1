@@ -1,0 +1,36 @@
+# Secrets & environment files (Rule 1: SECRETS FIRST)
+.env
+.env.*
+!.env.example
+
+# Keys, certificates & credential artifacts
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+credentials*.json
+service-account*.json
+secrets/
+*.tfstate*
+
+# Dependencies & build outputs
+node_modules/
+.next/
+dist/
+build/
+bin/
+coverage/
+*.log
+*.db
+*.sqlite
+.venv/
+__pycache__/
+.DS_Store
+.idea/
+tmp/
+
+# Benchmark raw outputs & sealed-corpus keys
+benchmark/results/raw/
+benchmark/heldout/*.sealed-key

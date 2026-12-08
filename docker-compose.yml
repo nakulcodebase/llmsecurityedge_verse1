@@ -1,0 +1,50 @@
+services:
+  firewall-core:
+    build:
+      context: .
+      dockerfile: Dockerfile.core
+    env_file:
+      - .env
+    environment:
+      FIREWALL_ADDR: "0.0.0.0:8080"
+      FIREWALL_POLICY_PATH: "/app/policy/default.yaml"
+      FIREWALL_ALLOWED_ORIGIN: "http://localhost:3000"
+    ports:
+      - "127.0.0.1:8080:8080"
+    networks:
+      - fw_internal
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+  firewall-web:
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+    environment:
+      FIREWALL_INTERNAL_URL: "http://firewall-core:8080"
+      NEXT_PUBLIC_FIREWALL_URL: "http://127.0.0.1:8080"
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      - firewall-core
+    networks:
+      - fw_internal
+      - fw_ingress
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+networks:
+  # H2 default-deny egress network backstop: internal=true blocks all outbound internet access from core.
+  fw_internal:
+    driver: bridge
+    internal: true
+  fw_ingress:
+    driver: bridge

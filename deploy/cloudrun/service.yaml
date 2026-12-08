@@ -1,0 +1,64 @@
+# Google Cloud Run Knative Service Manifest (Core Firewall API)
+# Deploy via `deploy/cloudrun/deploy.sh` after creating Secret Manager secrets.
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: llmsecurityedge-core
+  annotations:
+    run.googleapis.com/ingress: all
+spec:
+  template:
+    metadata:
+      annotations:
+        # Phase 1 E1 RAM ledger requires single instance (Phase 2 moves ledger to Redis for multi-replica).
+        autoscaling.knative.dev/minScale: "1"
+        autoscaling.knative.dev/maxScale: "1"
+    spec:
+      containerConcurrency: 80
+      timeoutSeconds: 30
+      containers:
+        - image: REGION-docker.pkg.dev/PROJECT_ID/llmsecurityedge/core:latest
+          ports:
+            - name: http1
+              containerPort: 8080
+          env:
+            - name: FIREWALL_ENV
+              value: "production"
+            - name: FIREWALL_ALLOW_STUB_STEPUP
+              value: "false"
+            - name: FIREWALL_ZDR_MODE
+              value: "true"
+            - name: FIREWALL_POLICY_PATH
+              value: "/app/policy/default.yaml"
+            - name: FIREWALL_HITL_HMAC_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: fw-hitl-hmac-key
+                  key: latest
+            - name: FIREWALL_SESSION_MAC_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: fw-session-mac-key
+                  key: latest
+            - name: FIREWALL_POLICY_SIGNING_SEED
+              valueFrom:
+                secretKeyRef:
+                  name: fw-policy-sign-seed
+                  key: latest
+            - name: FIREWALL_AUDIT_SIGNING_SEED
+              valueFrom:
+                secretKeyRef:
+                  name: fw-audit-sign-seed
+                  key: latest
+          startupProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+          resources:
+            limits:
+              cpu: "1000m"
+              memory: "512Mi"

@@ -1,0 +1,104 @@
+/* 4 Built-In Theme Presets (Exact hex values from Blueprint §5) */
+
+:root,
+[data-theme="obsidian"] {
+  --fw-canvas: #09090B;
+  --fw-surface: #111114;
+  --fw-surface-elevated: #18181B;
+  --fw-border: #27272A;
+  --fw-text: #F4F4F5;
+  --fw-text-muted: #A1A1AA;
+  --fw-accent: #38BDF8;
+  --fw-accent-fg: #09090B;
+  --fw-corner-bracket: 0;
+}
+
+[data-theme="tactical"] {
+  --fw-canvas: #0C0B0A;
+  --fw-surface: #151311;
+  --fw-surface-elevated: #1E1B18;
+  --fw-border: #2A2622;
+  --fw-text: #F5F2EB;
+  --fw-text-muted: #B8AEA0;
+  --fw-accent: #F59E0B;
+  --fw-accent-fg: #0C0B0A;
+  --fw-corner-bracket: 1;
+}
+
+[data-theme="clinical"] {
+  --fw-canvas: #FFFFFF;
+  --fw-surface: #F8FAFC;
+  --fw-surface-elevated: #F1F5F9;
+  --fw-border: #E2E8F0;
+  --fw-text: #0F172A;
+  --fw-text-muted: #475569;
+  --fw-accent: #2563EB;
+  --fw-accent-fg: #FFFFFF;
+  --fw-corner-bracket: 0;
+}
+
+/* WCAG AAA High-Contrast: >= 7:1 across all text, surface, and accent pairs (DEC-05) */
+[data-theme="wcag-aaa"] {
+  --fw-canvas: #000000;
+  --fw-surface: #0A0A0A;
+  --fw-surface-elevated: #141414;
+  --fw-border: #FFFFFF;
+  --fw-text: #FFFFFF;
+  --fw-text-muted: #E5E5E5;
+  --fw-accent: #FFCC00;
+  --fw-accent-fg: #000000;
+  --fw-corner-bracket: 0;
+}
+
+/* Appearance Studio Controls */
+:root {
+  --fw-radius: 8px;
+  --fw-row-height: 44px;
+  --fw-blur: blur(8px);
+  --fw-anim-duration: 240ms;
+}
+
+[data-density="comfortable"] {
+  --fw-row-height: 44px;
+}
+
+[data-density="compact"] {
+  --fw-row-height: 32px;
+}
+
+[data-radius="sharp"] {
+  --fw-radius: 2px;
+}
+
+[data-radius="balanced"] {
+  --fw-radius: 8px;
+}
+
+[data-radius="soft"] {
+  --fw-radius: 12px;
+}
+
+[data-motion="reduced"] {
+  --fw-blur: none;
+  --fw-anim-duration: 0ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --fw-blur: none;
+    --fw-anim-duration: 0ms;
+  }
+}
+
+/* Tactical Amber subtle 1px corner brackets */
+[data-theme="tactical"] .fw-card {
+  position: relative;
+  background-image:
+    linear-gradient(to right, var(--fw-accent) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--fw-accent) 1px, transparent 1px),
+    linear-gradient(to left, var(--fw-accent) 1px, transparent 1px),
+    linear-gradient(to top, var(--fw-accent) 1px, transparent 1px);
+  background-size: 8px 8px;
+  background-position: top left, top left, bottom right, bottom right;
+  background-repeat: no-repeat;
+}

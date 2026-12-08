@@ -1,0 +1,17 @@
+repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.21.2
+    hooks:
+      - id: gitleaks
+  - repo: local
+    hooks:
+      - id: local-secret-scan
+        name: Local portable secret scan
+        entry: scripts/secret-scan.sh staged
+        language: script
+        pass_filenames: false
+      - id: netguard-boundary-lint
+        name: E2 outbound transport package boundary check
+        entry: scripts/lint-netguard.sh
+        language: script
+        pass_filenames: false

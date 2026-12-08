@@ -1,0 +1,40 @@
+# Default-deny egress NetworkPolicy backstop for Kubernetes deployments (H2).
+# Application-level SSRF checks are not the only defense layer.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: llmsecurityedge-default-deny-egress
+spec:
+  podSelector:
+    matchLabels:
+      app: llmsecurityedge-firewall
+  policyTypes:
+    - Egress
+  egress:
+    # Allow DNS only to cluster kube-dns/CoreDNS
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+          podSelector:
+            matchLabels:
+              k8s-app: kube-dns
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53
+    # Allow outbound HTTPS (443) only to public non-private CIDRs; block RFC1918 + Link-Local/Metadata
+    - to:
+        - ipBlock:
+            cidr: 0.0.0.0/0
+            except:
+              - 10.0.0.0/8
+              - 172.16.0.0/12
+              - 192.168.0.0/16
+              - 100.64.0.0/10
+              - 169.254.0.0/16
+              - 127.0.0.0/8
+      ports:
+        - protocol: TCP
+          port: 443
